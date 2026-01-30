@@ -1,0 +1,58 @@
+package com.bidsphere.auction.service;
+
+import com.bidsphere.auction.entity.Bid;
+import com.bidsphere.auction.entity.AuctionItem;
+import com.bidsphere.auction.entity.AppUser;
+import com.bidsphere.auction.repository.BidRepository;
+import com.bidsphere.auction.repository.AuctionItemRepository;
+import com.bidsphere.auction.repository.AppUserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Service
+public class BidService {
+
+    @Autowired
+    private BidRepository bidRepository;
+
+    @Autowired
+    private AuctionItemRepository auctionItemRepository;
+
+    @Autowired
+    private AppUserRepository appUserRepository;
+
+    // Place a new bid
+    public Bid placeBid(Long auctionItemId, Long userId, Double amount) {
+        AuctionItem auctionItem = auctionItemRepository.findById(auctionItemId)
+                .orElseThrow(() -> new RuntimeException("Auction item not found"));
+
+        AppUser user = appUserRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Bid bid = new Bid();
+        bid.setAuctionItem(auctionItem);
+        bid.setBidder(user);
+        bid.setAmount(amount);
+        bid.setBidTime(LocalDateTime.now());
+
+        return bidRepository.save(bid);
+    }
+
+    // Get all bids for a given auction item
+    public List<Bid> getBidsByAuction(Long auctionItemId) {
+        return bidRepository.findByAuctionItemId(auctionItemId);
+    }
+
+    // Get the highest bid for an auction item
+    public Bid getHighestBid(Long auctionItemId) {
+        return bidRepository.findFirstByAuctionItemIdOrderByAmountDesc(auctionItemId);
+    }
+
+    // Get all winning bids for a specific user
+    public List<Bid> getWinningBidsByUser(Long userId) {
+        return bidRepository.findWinningBidsByUserId(userId);
+    }
+}

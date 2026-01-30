@@ -1,0 +1,67 @@
+package com.bidsphere.auction.controller;
+import com.bidsphere.auction.entity.Bid;
+import com.bidsphere.auction.service.BidService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/bids")
+public class BidController {
+    @Autowired
+    private BidService bidService;
+
+    // Place a bid
+ // Update the placeBid method in BidController.java
+    @PostMapping
+    public ResponseEntity<?> placeBid(@RequestBody Bid bid) {
+        try {
+            // Set timestamp
+            bid.setTimestamp(LocalDateTime.now());
+            
+            // Save the bid
+            Bid savedBid = bidService.placeBid(bid);
+            
+            return ResponseEntity.ok(savedBid);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Failed to place bid: " + e.getMessage());
+        }
+    }
+
+    // Get all bids
+    @GetMapping
+    public List<Bid> getAllBids() {
+        return bidService.getAllBids();
+    }
+
+    // Get bid by ID
+    @GetMapping("/{id}")
+    public ResponseEntity<Bid> getBidById(@PathVariable Long id) {
+        return bidService.getBidById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // Get bids by user
+    @GetMapping("/user/{userId}")
+    public List<Bid> getBidsByUser(@PathVariable Long userId) {
+        return bidService.getBidsByUser(userId);
+    }
+
+    // Get bids by auction item
+    @GetMapping("/auction/{auctionId}")
+    public List<Bid> getBidsByAuction(@PathVariable Long auctionId) {
+        return bidService.getBidsByAuction(auctionId);
+    }
+
+    // Get highest bid for an auction
+    @GetMapping("/auction/{auctionId}/highest")
+    public ResponseEntity<Bid> getHighestBid(@PathVariable Long auctionId) {
+        return bidService.getHighestBid(auctionId)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+}

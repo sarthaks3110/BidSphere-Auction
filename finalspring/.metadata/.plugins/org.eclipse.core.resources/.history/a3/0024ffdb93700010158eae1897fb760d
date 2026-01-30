@@ -1,0 +1,17 @@
+package com.bidsphere.auction.repository;
+
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.bidsphere.auction.entity.AppUser;
+import com.bidsphere.auction.entity.AuctionItem;
+import com.bidsphere.auction.entity.Bid;
+
+import java.util.List;
+
+public interface BidRepository extends JpaRepository<Bid, Long> {
+    List<Bid> findByUser(AppUser user);
+    List<Bid> findByAuctionItem(AuctionItem auctionItem);
+    List<Bid> findByUserId(Long userId);
+
+}

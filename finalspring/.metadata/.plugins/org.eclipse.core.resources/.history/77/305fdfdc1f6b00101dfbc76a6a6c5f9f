@@ -1,0 +1,5 @@
+package com.bidsphere.auction.repository;
+
+public class BidRepository {
+
+}

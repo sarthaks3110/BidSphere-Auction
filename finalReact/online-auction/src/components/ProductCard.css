@@ -1,0 +1,337 @@
+.product-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  border: 2px solid transparent;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  border-color: #007bff;
+}
+
+.product-card.urgent {
+  border-color: #ffc107;
+  animation: pulse 2s infinite;
+}
+
+.product-card.ended {
+  opacity: 0.7;
+  border-color: #6c757d;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3); }
+  50% { box-shadow: 0 4px 25px rgba(255, 193, 7, 0.6); }
+  100% { box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3); }
+}
+
+/* Image Container */
+.card-image-container {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+/* Card Overlay */
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 15px;
+}
+
+.product-card:hover .card-overlay {
+  opacity: 1;
+}
+
+/* Status Badge */
+.status-badge {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: white;
+}
+
+.status-badge.active {
+  background: #28a745;
+}
+
+.status-badge.urgent {
+  background: #ffc107;
+  color: #212529;
+  animation: blink 1s infinite;
+}
+
+.status-badge.ended {
+  background: #6c757d;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.7; }
+}
+
+/* Overlay Actions */
+.overlay-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.overlay-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.overlay-btn.description-btn {
+  background: rgba(0, 123, 255, 0.9);
+  color: white;
+}
+
+.overlay-btn.bid-btn {
+  background: rgba(220, 53, 69, 0.9);
+  color: white;
+}
+
+.overlay-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Card Content */
+.card-content {
+  padding: 20px;
+}
+
+.product-name {
+  margin: 0 0 15px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.3;
+}
+
+/* Product Stats */
+.product-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  display: block;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.stat-value.price {
+  color: #28a745;
+  font-size: 1.1rem;
+}
+
+/* Timer */
+.timer-container {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.timer {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #f8f9fa;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #333;
+  border: 2px solid #e9ecef;
+}
+
+.timer.urgent {
+  background: #fff3cd;
+  border-color: #ffc107;
+  color: #856404;
+  animation: pulse 2s infinite;
+}
+
+.timer.ended {
+  background: #f8d7da;
+  border-color: #dc3545;
+  color: #721c24;
+}
+
+/* Winner Info */
+.winner-info {
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.winner-label {
+  font-weight: 600;
+  color: #155724;
+  margin-right: 5px;
+}
+
+.winner-name {
+  color: #155724;
+}
+
+/* Card Actions */
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.action-btn.description-btn {
+  background: #007bff;
+  color: white;
+}
+
+.action-btn.description-btn:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+.action-btn.bid-btn {
+  background: #dc3545;
+  color: white;
+}
+
+.action-btn.bid-btn:hover {
+  background: #c82333;
+  transform: translateY(-2px);
+}
+
+/* Hover Info */
+.hover-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 10px;
+  text-align: center;
+  font-size: 0.9rem;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .hover-info {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .product-card {
+    margin-bottom: 20px;
+  }
+  
+  .card-image-container {
+    height: 180px;
+  }
+  
+  .card-content {
+    padding: 15px;
+  }
+  
+  .product-name {
+    font-size: 1.1rem;
+  }
+  
+  .card-actions {
+    flex-direction: column;
+  }
+  
+  .overlay-actions {
+    flex-direction: column;
+  }
+  
+  .product-stats {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-image-container {
+    height: 160px;
+  }
+  
+  .card-content {
+    padding: 12px;
+  }
+  
+  .product-name {
+    font-size: 1rem;
+  }
+  
+  .timer {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+} 

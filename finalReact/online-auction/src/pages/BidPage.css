@@ -1,0 +1,92 @@
+.bid-page {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.bid-page h1 {
+  font-size: 2rem;
+  color: #1a202c;
+  margin-bottom: 10px;
+}
+
+.bid-page p {
+  font-size: 1.1rem;
+  color: #444;
+  margin-bottom: 12px;
+}
+
+.countdown-timer {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #d35400;
+  margin-bottom: 15px;
+}
+
+.auction-ended {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #c0392b;
+  margin: 20px 0;
+}
+
+.bid-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.bid-form input[type="number"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  flex: 1 1 auto;
+}
+
+.bid-form button {
+  padding: 10px 16px;
+  font-size: 1rem;
+  background-color: #3498db;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.bid-form button:hover {
+  background-color: #2980b9;
+}
+
+.bid-form button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #c0392b;
+  margin-top: 10px;
+}
+
+.success {
+  color: #27ae60;
+  margin-top: 10px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #2980b9;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
